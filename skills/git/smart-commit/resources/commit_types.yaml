@@ -1,0 +1,299 @@
+# Commit Types Reference
+
+Detailed descriptions of all valid commit types in Conventional Commits specification.
+
+---
+
+## feat (Feature)
+
+**When to use:**
+- Adding new functionality
+- Implementing new features
+- Adding new capabilities
+
+**Examples:**
+- `feat(auth): add OAuth2 authentication`
+- `feat(api): add user profile endpoint`
+- `feat(ui): add dark mode toggle`
+
+**Triggers minor version bump** (1.0.0 → 1.1.0)
+
+---
+
+## fix (Bug Fix)
+
+**When to use:**
+- Fixing bugs
+- Resolving errors
+- Correcting unexpected behavior
+
+**Examples:**
+- `fix(api): resolve null pointer in user endpoint`
+- `fix(login): prevent duplicate sessions`
+- `fix(validation): handle empty email input`
+
+**Triggers patch version bump** (1.0.0 → 1.0.1)
+
+---
+
+## docs (Documentation)
+
+**When to use:**
+- Updating documentation
+- Adding comments
+- Changing README, guides, or API docs
+- No code changes
+
+**Examples:**
+- `docs(readme): update installation instructions`
+- `docs(api): add swagger documentation`
+- `docs: fix typo in contributing guide`
+
+**No version bump**
+
+---
+
+## style (Code Style)
+
+**When to use:**
+- Formatting changes
+- White-space, semicolons, etc.
+- No logic changes
+- Linting fixes
+
+**Examples:**
+- `style(components): format with prettier`
+- `style: fix indentation in utils`
+- `style(css): organize imports alphabetically`
+
+**No version bump**
+
+---
+
+## refactor (Code Refactoring)
+
+**When to use:**
+- Restructuring code
+- Improving code quality
+- No functionality change
+- No bug fixes or features
+
+**Examples:**
+- `refactor(auth): simplify token validation`
+- `refactor(database): migrate to repository pattern`
+- `refactor: extract common utilities`
+
+**No version bump**
+
+---
+
+## perf (Performance)
+
+**When to use:**
+- Performance improvements
+- Optimization changes
+- Speed or memory improvements
+
+**Examples:**
+- `perf(search): add database indexes`
+- `perf(images): implement lazy loading`
+- `perf(api): add response caching`
+
+**Triggers patch version bump** (1.0.0 → 1.0.1)
+
+---
+
+## test (Tests)
+
+**When to use:**
+- Adding tests
+- Updating tests
+- Fixing tests
+- No production code changes
+
+**Examples:**
+- `test(auth): add integration tests`
+- `test(api): increase coverage to 95%`
+- `test: add missing unit tests`
+
+**No version bump**
+
+---
+
+## build (Build System)
+
+**When to use:**
+- Changes to build system
+- Dependency updates
+- Package.json, requirements.txt changes
+- Build tool configuration
+
+**Examples:**
+- `build(deps): upgrade react to 18.2.0`
+- `build(webpack): update configuration`
+- `build: add production build script`
+
+**No version bump** (unless dependency causes breaking change)
+
+---
+
+## ci (Continuous Integration)
+
+**When to use:**
+- CI/CD configuration changes
+- GitHub Actions, Jenkins, CircleCI
+- Deployment scripts
+- Pipeline modifications
+
+**Examples:**
+- `ci(github): add security scanning`
+- `ci(jenkins): update deployment pipeline`
+- `ci: add automated testing workflow`
+
+**No version bump**
+
+---
+
+## chore (Maintenance)
+
+**When to use:**
+- Miscellaneous changes
+- Doesn't fit other categories
+- Tooling, configuration
+- No production code changes
+
+**Examples:**
+- `chore(git): update .gitignore`
+- `chore: update license year`
+- `chore(deps): update dev dependencies`
+
+**No version bump**
+
+---
+
+## Decision Tree
+
+```
+What did you change?
+
+├─ Added new functionality?
+│  └─ → feat
+
+├─ Fixed a bug?
+│  └─ → fix
+
+├─ Only documentation?
+│  └─ → docs
+
+├─ Only formatting/style?
+│  └─ → style
+
+├─ Restructured code (no behavior change)?
+│  └─ → refactor
+
+├─ Improved performance?
+│  └─ → perf
+
+├─ Added/updated tests?
+│  └─ → test
+
+├─ Build system or dependencies?
+│  └─ → build
+
+├─ CI/CD configuration?
+│  └─ → ci
+
+└─ Other maintenance?
+   └─ → chore
+```
+
+---
+
+## Scope Guidelines
+
+**Scope** is optional but recommended. It provides context about what part of the codebase changed.
+
+**Good scopes:**
+- Component names: `auth`, `api`, `ui`, `database`
+- Module names: `parser`, `validator`, `router`
+- Feature areas: `login`, `checkout`, `search`
+- File/folder names: `readme`, `config`, `utils`
+
+**Scope format:**
+- Lowercase
+- Hyphenated if needed: `user-profile`
+- Short and descriptive
+
+**Examples:**
+```
+feat(auth): add login
+fix(api): resolve timeout
+docs(readme): update guide
+```
+
+---
+
+## Breaking Changes
+
+**Any type can have a breaking change** by adding `!` after the scope:
+
+```
+feat(api)!: redesign authentication
+fix(database)!: change schema structure
+refactor(core)!: remove deprecated methods
+```
+
+**MUST include BREAKING CHANGE footer:**
+
+```
+feat(api)!: redesign authentication endpoints
+
+BREAKING CHANGE: The /auth endpoint now requires OAuth2.
+Update client code to use new OAuth2 flow.
+See docs/migration.md for details.
+```
+
+**Triggers major version bump** (1.0.0 → 2.0.0)
+
+---
+
+## Multiple Scopes
+
+If changes affect multiple areas, you can:
+
+**Option 1: Use most relevant scope**
+```
+feat(api): add user and product endpoints
+```
+
+**Option 2: Use comma-separated scopes**
+```
+feat(api,ui): add user profile editing
+```
+
+**Option 3: Split into multiple commits** (preferred)
+```
+feat(api): add user profile endpoint
+feat(ui): add profile edit form
+```
+
+---
+
+## Quick Reference Table
+
+| Type | Purpose | Version Bump | Example |
+|------|---------|--------------|---------|
+| feat | New feature | Minor | `feat(auth): add login` |
+| fix | Bug fix | Patch | `fix(api): resolve error` |
+| docs | Documentation | None | `docs: update readme` |
+| style | Formatting | None | `style: format code` |
+| refactor | Code restructure | None | `refactor: simplify logic` |
+| perf | Performance | Patch | `perf: optimize query` |
+| test | Tests | None | `test: add unit tests` |
+| build | Build system | None | `build: update deps` |
+| ci | CI/CD | None | `ci: add workflow` |
+| chore | Maintenance | None | `chore: update config` |
+
+---
+
+**Remember**: When in doubt, use the type that best describes the **primary purpose** of your change!

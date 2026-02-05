@@ -1,0 +1,280 @@
+# Commit Message Templates
+
+Use these templates as starting points for your commit messages.
+
+---
+
+## Template 1: Simple Commit
+
+```
+<type>(<scope>): <description>
+```
+
+**Example:**
+```
+feat(auth): add password reset functionality
+```
+
+**When to use:**
+- Simple, straightforward changes
+- Single-line description is sufficient
+
+---
+
+## Template 2: Commit with Body
+
+```
+<type>(<scope>): <description>
+
+<body explaining what and why>
+```
+
+**Example:**
+```
+feat(database): add connection pooling
+
+Implement connection pooling to improve performance under high load.
+Pool size is configurable via DB_POOL_SIZE environment variable.
+This reduces connection overhead by 60% in benchmarks.
+```
+
+**When to use:**
+- Complex changes needing explanation
+- Need to explain WHY, not just WHAT
+- Include metrics or benchmarks
+
+---
+
+## Template 3: Breaking Change
+
+```
+<type>(<scope>)!: <description>
+
+<body explaining the change>
+
+BREAKING CHANGE: <explanation of breaking change>
+<migration instructions>
+```
+
+**Example:**
+```
+feat(api)!: redesign authentication endpoints
+
+Replace basic auth with OAuth2 for improved security and
+standardization with industry best practices.
+
+BREAKING CHANGE: The /auth endpoint now requires OAuth2 tokens
+instead of API keys. All clients must update their authentication
+flow to use OAuth2.
+
+Migration guide:
+1. Register your app at /oauth/register
+2. Update client code to use OAuth2 flow
+3. See docs/migration/v2-auth.md for detailed instructions
+```
+
+**When to use:**
+- Changes that break backward compatibility
+- API changes
+- Removed features
+- Changed behavior
+
+---
+
+## Template 4: Multi-Issue Fix
+
+```
+fix(<scope>): <primary description>
+
+- Fix issue #123: <description>
+- Fix issue #456: <description>
+- Fix issue #789: <description>
+```
+
+**Example:**
+```
+fix(validation): resolve multiple input validation issues
+
+- Fix #123: Handle null email input
+- Fix #456: Validate phone number format
+- Fix #789: Prevent SQL injection in search
+```
+
+**When to use:**
+- Multiple related bug fixes
+- Batch fixes in same area
+
+---
+
+## Template 5: Feature with Tests
+
+```
+feat(<scope>): <description>
+
+Implementation:
+- <detail 1>
+- <detail 2>
+
+Tests:
+- <test coverage description>
+```
+
+**Example:**
+```
+feat(payment): integrate stripe payment gateway
+
+Implementation:
+- Add Stripe SDK integration
+- Create payment processing service
+- Add webhook handlers for payment events
+
+Tests:
+- Unit tests for payment service (95% coverage)
+- Integration tests with Stripe test API
+- E2E tests for checkout flow
+```
+
+**When to use:**
+- Significant features
+- Want to highlight test coverage
+- Multiple components involved
+
+---
+
+## Template 6: Refactoring
+
+```
+refactor(<scope>): <description>
+
+Before:
+- <old approach>
+
+After:
+- <new approach>
+
+Benefits:
+- <benefit 1>
+- <benefit 2>
+```
+
+**Example:**
+```
+refactor(auth): migrate to repository pattern
+
+Before:
+- Direct database queries in service layer
+- Tight coupling between services and database
+
+After:
+- Repository layer abstracts data access
+- Services depend on repository interfaces
+
+Benefits:
+- Easier to test with mock repositories
+- Can swap database implementations
+- Cleaner separation of concerns
+```
+
+**When to use:**
+- Significant refactoring
+- Architectural changes
+- Want to explain rationale
+
+---
+
+## Template 7: Performance Improvement
+
+```
+perf(<scope>): <description>
+
+Optimization:
+- <what was optimized>
+
+Results:
+- Before: <metric>
+- After: <metric>
+- Improvement: <percentage>
+```
+
+**Example:**
+```
+perf(search): optimize database queries with indexes
+
+Optimization:
+- Add indexes on user_id and created_at columns
+- Implement query result caching (5 min TTL)
+
+Results:
+- Before: 450ms average query time
+- After: 12ms average query time
+- Improvement: 97% faster
+```
+
+**When to use:**
+- Performance optimizations
+- Have metrics to show improvement
+- Want to document the impact
+
+---
+
+## Template 8: Documentation Update
+
+```
+docs(<scope>): <description>
+
+Changes:
+- <change 1>
+- <change 2>
+```
+
+**Example:**
+```
+docs(api): update authentication documentation
+
+Changes:
+- Add OAuth2 flow diagrams
+- Update endpoint examples
+- Add troubleshooting section
+- Fix outdated configuration examples
+```
+
+**When to use:**
+- Multiple documentation changes
+- Want to list all updates
+
+---
+
+## Placeholders Guide
+
+Replace these placeholders in templates:
+
+- `<type>`: feat, fix, docs, style, refactor, perf, test, build, ci, chore
+- `<scope>`: Component/module name (auth, api, ui, database, etc.)
+- `<description>`: Brief description in imperative mood
+- `<body>`: Detailed explanation (what and why)
+- `!`: Add after scope for breaking changes
+
+---
+
+## Quick Tips
+
+1. **Subject line**: Max 72 characters
+2. **Imperative mood**: "add" not "added"
+3. **Lowercase**: Except proper nouns
+4. **No period**: At end of subject
+5. **Blank line**: Between subject and body
+6. **Wrap body**: At 72 characters
+7. **Explain WHY**: Not just what
+
+---
+
+## Example Workflow
+
+1. **Identify change type** → Choose template
+2. **Fill in placeholders** → Customize for your change
+3. **Validate** → Run validation script
+4. **Commit** → Use validated message
+
+---
+
+**Remember**: Templates are starting points. Adapt them to your specific needs while maintaining clarity and consistency!
